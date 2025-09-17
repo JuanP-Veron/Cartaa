@@ -1,0 +1,629 @@
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Flores y corazones Fullscreen</title>
+   <link rel="stylesheet" href="style.css"> 
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: sans-serif;
+    }
+
+    /* 📩 Carta centrada */
+    .card {
+      width: 310px;
+      height: 180px;
+      perspective: 1000px;
+      cursor: pointer;
+      z-index: 10;
+      position: relative;
+    }
+
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 1s;
+      transform-style: preserve-3d;
+    }
+
+    .card.open .card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .card-front,
+    .card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 15px;
+      backface-visibility: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+    }
+
+    .card-front {
+      background: linear-gradient(135deg, #b36bff, #e0b3ff);
+      font-size: 2.5rem;
+      color: white;
+      font-weight: bold;
+    }
+
+    .card-back {
+      background: #fff;
+      transform: rotateY(180deg);
+      flex-direction: column;
+      padding: 15px;
+      text-align: center;
+      color: #333;
+    }
+
+    .card-back h2 {
+      margin: 0 0 10px;
+      color: #b36bff;
+    }
+
+    .card-back button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      background: #b36bff;
+      border: none;
+      border-radius: 20px;
+      color: #fff;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .card-back button:hover {
+      background: #8e44ff;
+    }
+.flor {
+  position: relative;
+  display: inline-block;
+  margin: 40px;
+}
+
+.flor__leafs {
+  position: relative;
+  z-index: 2; /* cabeza arriba */
+}
+
+.flor__line {
+  position: absolute;
+  top: 100%;      /* empieza debajo de la flor */
+  left: 50%;      /* centrado */
+  transform: translateX(-50%);
+  width: 6px;
+  height: 120px;  /* largo del tallo */
+  background: linear-gradient(#4caf50, #2e7d32);
+  border-radius: 10px;
+}
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Ejemplo rápido de fondo para flores */
+
+
+    /* Corazones animados */
+    .bubbles svg.heart {
+      width: 40px;
+      height: 40px;
+      fill: #ff69b4;
+      animation: floatUp 6s infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-100vh) scale(1); opacity: 0; }
+    }
+
+    
+  </style>
+</head>
+
+<body>
+ <body>
+  <div class="card" id="btsCard">
+    <div class="card-inner">
+      <div class="card-front">✨🍀✨</div>
+      <div class="card-back">
+        <h2>✨Para💌Salang🍀</h2>
+        <p>No se coreano pero quiero decirte que <br>✨이건 당신의 노란 꽃을 위한 것입니다(물리적으로가 아니라 가상으로요. 죄송합니다)✨</p>
+        <button id="openSurprise">Abrir Sorpresa</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 🌸 Escenario de flores -->
+  <div class="flors hidden">
+    <!-- pega aquí todo tu contenido de flores del repositorio -->
+       <div class="flors">
+    <div class="flor flor--1">
+      <div class="flor__leafs flor__leafs--1">
+        <div class="flor__leaf flor__leaf--1"></div>
+        <div class="flor__leaf flor__leaf--2"></div>
+        <div class="flor__leaf flor__leaf--3"></div>
+        <div class="flor__leaf flor__leaf--4"></div>
+        <div class="flor__white-circle"></div>
+
+        <div class="flor__light flor__light--1"></div>
+        <div class="flor__light flor__light--2"></div>
+        <div class="flor__light flor__light--3"></div>
+        <div class="flor__light flor__light--4"></div>
+        <div class="flor__light flor__light--5"></div>
+        <div class="flor__light flor__light--6"></div>
+        <div class="flor__light flor__light--7"></div>
+        <div class="flor__light flor__light--8"></div>
+
+      </div>
+      <div class="flor__line">
+        <div class="flor__line__leaf flor__line__leaf--1"></div>
+        <div class="flor__line__leaf flor__line__leaf--2"></div>
+        <div class="flor__line__leaf flor__line__leaf--3"></div>
+        <div class="flor__line__leaf flor__line__leaf--4"></div>
+        <div class="flor__line__leaf flor__line__leaf--5"></div>
+        <div class="flor__line__leaf flor__line__leaf--6"></div>
+      </div>
+    </div>
+
+    <div class="flor flor--2">
+      <div class="flor__leafs flor__leafs--2">
+        <div class="flor__leaf flor__leaf--1"></div>
+        <div class="flor__leaf flor__leaf--2"></div>
+        <div class="flor__leaf flor__leaf--3"></div>
+        <div class="flor__leaf flor__leaf--4"></div>
+        <div class="flor__white-circle"></div>
+
+        <div class="flor__light flor__light--1"></div>
+        <div class="flor__light flor__light--2"></div>
+        <div class="flor__light flor__light--3"></div>
+        <div class="flor__light flor__light--4"></div>
+        <div class="flor__light flor__light--5"></div>
+        <div class="flor__light flor__light--6"></div>
+        <div class="flor__light flor__light--7"></div>
+        <div class="flor__light flor__light--8"></div>
+
+      </div>
+      <div class="flor__line">
+        <div class="flor__line__leaf flor__line__leaf--1"></div>
+        <div class="flor__line__leaf flor__line__leaf--2"></div>
+        <div class="flor__line__leaf flor__line__leaf--3"></div>
+        <div class="flor__line__leaf flor__line__leaf--4"></div>
+      </div>
+    </div>
+
+    <div class="flor flor--3">
+      <div class="flor__leafs flor__leafs--3">
+        <div class="flor__leaf flor__leaf--1"></div>
+        <div class="flor__leaf flor__leaf--2"></div>
+        <div class="flor__leaf flor__leaf--3"></div>
+        <div class="flor__leaf flor__leaf--4"></div>
+        <div class="flor__white-circle"></div>
+
+        <div class="flor__light flor__light--1"></div>
+        <div class="flor__light flor__light--2"></div>
+        <div class="flor__light flor__light--3"></div>
+        <div class="flor__light flor__light--4"></div>
+        <div class="flor__light flor__light--5"></div>
+        <div class="flor__light flor__light--6"></div>
+        <div class="flor__light flor__light--7"></div>
+        <div class="flor__light flor__light--8"></div>
+
+      </div>
+      <div class="flor__line">
+        <div class="flor__line__leaf flor__line__leaf--1"></div>
+        <div class="flor__line__leaf flor__line__leaf--2"></div>
+        <div class="flor__line__leaf flor__line__leaf--3"></div>
+        <div class="flor__line__leaf flor__line__leaf--4"></div>
+      </div>
+    </div>
+    <div class="flor flor--4">
+      <div class="flor__leafs flor__leafs--3">
+        <div class="flor__leaf flor__leaf--1"></div>
+        <div class="flor__leaf flor__leaf--2"></div>
+        <div class="flor__leaf flor__leaf--3"></div>
+        <div class="flor__leaf flor__leaf--4"></div>
+        <div class="flor__white-circle"></div>
+
+        <div class="flor__light flor__light--1"></div>
+        <div class="flor__light flor__light--2"></div>
+        <div class="flor__light flor__light--3"></div>
+        <div class="flor__light flor__light--4"></div>
+        <div class="flor__light flor__light--5"></div>
+        <div class="flor__light flor__light--6"></div>
+        <div class="flor__light flor__light--7"></div>
+        <div class="flor__light flor__light--8"></div>
+
+      </div>
+      <div class="flor__line">
+        <div class="flor__line__leaf flor__line__leaf--1"></div>
+        <div class="flor__line__leaf flor__line__leaf--2"></div>
+        <div class="flor__line__leaf flor__line__leaf--3"></div>
+        <div class="flor__line__leaf flor__line__leaf--4"></div>
+      </div>
+    </div>
+
+    <div class="grow-ans" style="--d:1.2s">
+      <div class="flor__g-long">
+        <div class="flor__g-long__top"></div>
+        <div class="flor__g-long__bottom"></div>
+      </div>
+    </div>
+
+    <div class="growing-grass">
+      <div class="flor__grass flor__grass--1">
+        <div class="flor__grass--top"></div>
+        <div class="flor__grass--bottom"></div>
+        <div class="flor__grass__leaf flor__grass__leaf--1"></div>
+        <div class="flor__grass__leaf flor__grass__leaf--2"></div>
+        <div class="flor__grass__leaf flor__grass__leaf--3"></div>
+        <div class="flor__grass__leaf flor__grass__leaf--4"></div>
+        <div class="flor__grass__leaf flor__grass__leaf--5"></div>
+        <div class="flor__grass__leaf flor__grass__leaf--6"></div>
+        <div class="flor__grass__leaf flor__grass__leaf--7"></div>
+        <div class="flor__grass__leaf flor__grass__leaf--8"></div>
+        <div class="flor__grass__overlay"></div>
+      </div>
+    </div>
+
+    <div class="growing-grass">
+      <div class="flor__grass flor__grass--2">
+        <div class="flor__grass--top"></div>
+        <div class="flor__grass--bottom"></div>
+        <div class="flor__grass__leaf flor__grass__leaf--1"></div>
+        <div class="flor__grass__leaf flor__grass__leaf--2"></div>
+        <div class="flor__grass__leaf flor__grass__leaf--3"></div>
+        <div class="flor__grass__leaf flor__grass__leaf--4"></div>
+        <div class="flor__grass__leaf flor__grass__leaf--5"></div>
+        <div class="flor__grass__leaf flor__grass__leaf--6"></div>
+        <div class="flor__grass__leaf flor__grass__leaf--7"></div>
+        <div class="flor__grass__leaf flor__grass__leaf--8"></div>
+        <div class="flor__grass__overlay"></div>
+      </div>
+    </div>
+
+    <div class="grow-ans" style="--d:2.4s">
+      <div class="flor__g-right flor__g-right--1">
+        <div class="leaf"></div>
+      </div>
+    </div>
+
+    <div class="grow-ans" style="--d:2.8s">
+      <div class="flor__g-right flor__g-right--2">
+        <div class="leaf"></div>
+      </div>
+    </div>
+
+    <div class="grow-ans" style="--d:2.8s">
+      <div class="flor__g-front">
+        <div class="flor__g-front__leaf-wrapper flor__g-front__leaf-wrapper--1">
+          <div class="flor__g-front__leaf"></div>
+        </div>
+        <div class="flor__g-front__leaf-wrapper flor__g-front__leaf-wrapper--2">
+          <div class="flor__g-front__leaf"></div>
+        </div>
+        <div class="flor__g-front__leaf-wrapper flor__g-front__leaf-wrapper--3">
+          <div class="flor__g-front__leaf"></div>
+        </div>
+        <div class="flor__g-front__leaf-wrapper flor__g-front__leaf-wrapper--4">
+          <div class="flor__g-front__leaf"></div>
+        </div>
+        <div class="flor__g-front__leaf-wrapper flor__g-front__leaf-wrapper--5">
+          <div class="flor__g-front__leaf"></div>
+        </div>
+        <div class="flor__g-front__leaf-wrapper flor__g-front__leaf-wrapper--6">
+          <div class="flor__g-front__leaf"></div>
+        </div>
+        <div class="flor__g-front__leaf-wrapper flor__g-front__leaf-wrapper--7">
+          <div class="flor__g-front__leaf"></div>
+        </div>
+        <div class="flor__g-front__leaf-wrapper flor__g-front__leaf-wrapper--8">
+          <div class="flor__g-front__leaf"></div>
+        </div>
+        <div class="flor__g-front__line"></div>
+      </div>
+    </div>
+
+    <div class="grow-ans" style="--d:3.2s">
+      <div class="flor__g-fr">
+        <div class="leaf"></div>
+        <div class="flor__g-fr__leaf flor__g-fr__leaf--1"></div>
+        <div class="flor__g-fr__leaf flor__g-fr__leaf--2"></div>
+        <div class="flor__g-fr__leaf flor__g-fr__leaf--3"></div>
+        <div class="flor__g-fr__leaf flor__g-fr__leaf--4"></div>
+        <div class="flor__g-fr__leaf flor__g-fr__leaf--5"></div>
+        <div class="flor__g-fr__leaf flor__g-fr__leaf--6"></div>
+        <div class="flor__g-fr__leaf flor__g-fr__leaf--7"></div>
+        <div class="flor__g-fr__leaf flor__g-fr__leaf--8"></div>
+      </div>
+    </div>
+
+    <div class="long-g long-g--0">
+      <div class="grow-ans" style="--d:3s">
+        <div class="leaf leaf--0"></div>
+      </div>
+      <div class="grow-ans" style="--d:2.2s">
+        <div class="leaf leaf--1"></div>
+      </div>
+      <div class="grow-ans" style="--d:3.4s">
+        <div class="leaf leaf--2"></div>
+      </div>
+      <div class="grow-ans" style="--d:3.6s">
+        <div class="leaf leaf--3"></div>
+      </div>
+    </div>
+
+    <div class="long-g long-g--1">
+      <div class="grow-ans" style="--d:3.6s">
+        <div class="leaf leaf--0"></div>
+      </div>
+      <div class="grow-ans" style="--d:3.8s">
+        <div class="leaf leaf--1"></div>
+      </div>
+      <div class="grow-ans" style="--d:4s">
+        <div class="leaf leaf--2"></div>
+      </div>
+      <div class="grow-ans" style="--d:4.2s">
+        <div class="leaf leaf--3"></div>
+      </div>
+    </div>
+
+    <div class="long-g long-g--2">
+      <div class="grow-ans" style="--d:4s">
+        <div class="leaf leaf--0"></div>
+      </div>
+      <div class="grow-ans" style="--d:4.2s">
+        <div class="leaf leaf--1"></div>
+      </div>
+      <div class="grow-ans" style="--d:4.4s">
+        <div class="leaf leaf--2"></div>
+      </div>
+      <div class="grow-ans" style="--d:4.6s">
+        <div class="leaf leaf--3"></div>
+      </div>
+    </div>
+
+    <div class="long-g long-g--3">
+      <div class="grow-ans" style="--d:4s">
+        <div class="leaf leaf--0"></div>
+      </div>
+      <div class="grow-ans" style="--d:4.2s">
+        <div class="leaf leaf--1"></div>
+      </div>
+      <div class="grow-ans" style="--d:3s">
+        <div class="leaf leaf--2"></div>
+      </div>
+      <div class="grow-ans" style="--d:3.6s">
+        <div class="leaf leaf--3"></div>
+      </div>
+    </div>
+
+    <div class="long-g long-g--4">
+      <div class="grow-ans" style="--d:4s">
+        <div class="leaf leaf--0"></div>
+      </div>
+      <div class="grow-ans" style="--d:4.2s">
+        <div class="leaf leaf--1"></div>
+      </div>
+      <div class="grow-ans" style="--d:3s">
+        <div class="leaf leaf--2"></div>
+      </div>
+      <div class="grow-ans" style="--d:3.6s">
+        <div class="leaf leaf--3"></div>
+      </div>
+    </div>
+
+    <div class="long-g long-g--5">
+      <div class="grow-ans" style="--d:4s">
+        <div class="leaf leaf--0"></div>
+      </div>
+      <div class="grow-ans" style="--d:4.2s">
+        <div class="leaf leaf--1"></div>
+      </div>
+      <div class="grow-ans" style="--d:3s">
+        <div class="leaf leaf--2"></div>
+      </div>
+      <div class="grow-ans" style="--d:3.6s">
+        <div class="leaf leaf--3"></div>
+      </div>
+    </div>
+
+    <div class="long-g long-g--6">
+      <div class="grow-ans" style="--d:4.2s">
+        <div class="leaf leaf--0"></div>
+      </div>
+      <div class="grow-ans" style="--d:4.4s">
+        <div class="leaf leaf--1"></div>
+      </div>
+      <div class="grow-ans" style="--d:4.6s">
+        <div class="leaf leaf--2"></div>
+      </div>
+      <div class="grow-ans" style="--d:4.8s">
+        <div class="leaf leaf--3"></div>
+      </div>
+    </div>
+
+    <div class="long-g long-g--7">
+      <div class="grow-ans" style="--d:3s">
+        <div class="leaf leaf--0"></div>
+      </div>
+      <div class="grow-ans" style="--d:3.2s">
+        <div class="leaf leaf--1"></div>
+      </div>
+      <div class="grow-ans" style="--d:3.5s">
+        <div class="leaf leaf--2"></div>
+      </div>
+      <div class="grow-ans" style="--d:3.6s">
+        <div class="leaf leaf--3"></div>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <!-- ❤️ Corazones -->
+  <div class="bubbles hidden">
+    <!-- contenido de burbujas/corazones -->
+       <div class="bubbles">
+    <div class="bubble"><svg class="heart" viewBox="0 0 32 32">
+        <title>heart22</title>
+        <path d="M23.6 2c-3.363 0-6.258 2.736-7.599 5.594-1.342-2.858-4.237-5.594-7.601-5.594-4.637 0-8.4 3.764-8.4 8.401 0 9.433 9.516 11.906 16.001 21.232 6.13-9.268 15.999-12.1 15.999-21.232 0-4.637-3.763-8.401-8.4-8.401z"></path>
+      </svg>
+    </div>
+    <div class="bubble"><svg class="heart" viewBox="0 0 32 32">
+        <title>heart22</title>
+        <path d="M23.6 2c-3.363 0-6.258 2.736-7.599 5.594-1.342-2.858-4.237-5.594-7.601-5.594-4.637 0-8.4 3.764-8.4 8.401 0 9.433 9.516 11.906 16.001 21.232 6.13-9.268 15.999-12.1 15.999-21.232 0-4.637-3.763-8.401-8.4-8.401z"></path>
+      </svg>
+    </div>
+    <div class="bubble"><svg class="heart" viewBox="0 0 32 32">
+        <title>heart22</title>
+        <path d="M23.6 2c-3.363 0-6.258 2.736-7.599 5.594-1.342-2.858-4.237-5.594-7.601-5.594-4.637 0-8.4 3.764-8.4 8.401 0 9.433 9.516 11.906 16.001 21.232 6.13-9.268 15.999-12.1 15.999-21.232 0-4.637-3.763-8.401-8.4-8.401z"></path>
+      </svg>
+    </div>
+    <div class="bubble"><svg class="heart" viewBox="0 0 32 32">
+        <title>heart22</title>
+        <path d="M23.6 2c-3.363 0-6.258 2.736-7.599 5.594-1.342-2.858-4.237-5.594-7.601-5.594-4.637 0-8.4 3.764-8.4 8.401 0 9.433 9.516 11.906 16.001 21.232 6.13-9.268 15.999-12.1 15.999-21.232 0-4.637-3.763-8.401-8.4-8.401z"></path>
+      </svg>
+    </div>
+    <div class="bubble"><svg class="heart" viewBox="0 0 32 32">
+        <title>heart22</title>
+        <path d="M23.6 2c-3.363 0-6.258 2.736-7.599 5.594-1.342-2.858-4.237-5.594-7.601-5.594-4.637 0-8.4 3.764-8.4 8.401 0 9.433 9.516 11.906 16.001 21.232 6.13-9.268 15.999-12.1 15.999-21.232 0-4.637-3.763-8.401-8.4-8.401z"></path>
+      </svg>
+    </div>
+    <div class="bubble"><svg class="heart" viewBox="0 0 32 32">
+        <title>heart22</title>
+        <path d="M23.6 2c-3.363 0-6.258 2.736-7.599 5.594-1.342-2.858-4.237-5.594-7.601-5.594-4.637 0-8.4 3.764-8.4 8.401 0 9.433 9.516 11.906 16.001 21.232 6.13-9.268 15.999-12.1 15.999-21.232 0-4.637-3.763-8.401-8.4-8.401z"></path>
+      </svg>
+    </div>
+    <div class="bubble"><svg class="heart" viewBox="0 0 32 32">
+        <title>heart22</title>
+        <path d="M23.6 2c-3.363 0-6.258 2.736-7.599 5.594-1.342-2.858-4.237-5.594-7.601-5.594-4.637 0-8.4 3.764-8.4 8.401 0 9.433 9.516 11.906 16.001 21.232 6.13-9.268 15.999-12.1 15.999-21.232 0-4.637-3.763-8.401-8.4-8.401z"></path>
+      </svg>
+    </div>
+    <div class="bubble"><svg class="heart" viewBox="0 0 32 32">
+        <title>heart22</title>
+        <path d="M23.6 2c-3.363 0-6.258 2.736-7.599 5.594-1.342-2.858-4.237-5.594-7.601-5.594-4.637 0-8.4 3.764-8.4 8.401 0 9.433 9.516 11.906 16.001 21.232 6.13-9.268 15.999-12.1 15.999-21.232 0-4.637-3.763-8.401-8.4-8.401z"></path>
+      </svg>
+    </div>
+    <div class="bubble"><svg class="heart" viewBox="0 0 32 32">
+        <title>heart22</title>
+        <path d="M23.6 2c-3.363 0-6.258 2.736-7.599 5.594-1.342-2.858-4.237-5.594-7.601-5.594-4.637 0-8.4 3.764-8.4 8.401 0 9.433 9.516 11.906 16.001 21.232 6.13-9.268 15.999-12.1 15.999-21.232 0-4.637-3.763-8.401-8.4-8.401z"></path>
+      </svg>
+    </div>
+    <div class="bubble"><svg class="heart" viewBox="0 0 32 32">
+        <title>heart22</title>
+        <path d="M23.6 2c-3.363 0-6.258 2.736-7.599 5.594-1.342-2.858-4.237-5.594-7.601-5.594-4.637 0-8.4 3.764-8.4 8.401 0 9.433 9.516 11.906 16.001 21.232 6.13-9.268 15.999-12.1 15.999-21.232 0-4.637-3.763-8.401-8.4-8.401z"></path>
+      </svg>
+    </div>
+    <div class="bubble"><svg class="heart" viewBox="0 0 32 32">
+        <title>heart22</title>
+        <path d="M23.6 2c-3.363 0-6.258 2.736-7.599 5.594-1.342-2.858-4.237-5.594-7.601-5.594-4.637 0-8.4 3.764-8.4 8.401 0 9.433 9.516 11.906 16.001 21.232 6.13-9.268 15.999-12.1 15.999-21.232 0-4.637-3.763-8.401-8.4-8.401z"></path>
+      </svg>
+    </div>
+    <div class="bubble"><svg class="heart" viewBox="0 0 32 32">
+        <title>heart22</title>
+        <path d="M23.6 2c-3.363 0-6.258 2.736-7.599 5.594-1.342-2.858-4.237-5.594-7.601-5.594-4.637 0-8.4 3.764-8.4 8.401 0 9.433 9.516 11.906 16.001 21.232 6.13-9.268 15.999-12.1 15.999-21.232 0-4.637-3.763-8.401-8.4-8.401z"></path>
+      </svg>
+    </div>
+    <div class="bubble"><svg class="heart" viewBox="0 0 32 32">
+        <title>heart22</title>
+        <path d="M23.6 2c-3.363 0-6.258 2.736-7.599 5.594-1.342-2.858-4.237-5.594-7.601-5.594-4.637 0-8.4 3.764-8.4 8.401 0 9.433 9.516 11.906 16.001 21.232 6.13-9.268 15.999-12.1 15.999-21.232 0-4.637-3.763-8.401-8.4-8.401z"></path>
+      </svg>
+    </div>
+    <div class="bubble"><svg class="heart" viewBox="0 0 32 32">
+        <title>heart22</title>
+        <path d="M23.6 2c-3.363 0-6.258 2.736-7.599 5.594-1.342-2.858-4.237-5.594-7.601-5.594-4.637 0-8.4 3.764-8.4 8.401 0 9.433 9.516 11.906 16.001 21.232 6.13-9.268 15.999-12.1 15.999-21.232 0-4.637-3.763-8.401-8.4-8.401z"></path>
+      </svg>
+    </div>
+    <div class="bubble"><svg class="heart" viewBox="0 0 32 32">
+        <title>heart22</title>
+        <path d="M23.6 2c-3.363 0-6.258 2.736-7.599 5.594-1.342-2.858-4.237-5.594-7.601-5.594-4.637 0-8.4 3.764-8.4 8.401 0 9.433 9.516 11.906 16.001 21.232 6.13-9.268 15.999-12.1 15.999-21.232 0-4.637-3.763-8.401-8.4-8.401z"></path>
+      </svg>
+    </div>
+    <div class="bubble"><svg class="heart" viewBox="0 0 32 32">
+        <title>heart22</title>
+        <path d="M23.6 2c-3.363 0-6.258 2.736-7.599 5.594-1.342-2.858-4.237-5.594-7.601-5.594-4.637 0-8.4 3.764-8.4 8.401 0 9.433 9.516 11.906 16.001 21.232 6.13-9.268 15.999-12.1 15.999-21.232 0-4.637-3.763-8.401-8.4-8.401z"></path>
+      </svg>
+    </div>
+    <div class="bubble"><svg class="heart" viewBox="0 0 32 32">
+        <title>heart22</title>
+        <path d="M23.6 2c-3.363 0-6.258 2.736-7.599 5.594-1.342-2.858-4.237-5.594-7.601-5.594-4.637 0-8.4 3.764-8.4 8.401 0 9.433 9.516 11.906 16.001 21.232 6.13-9.268 15.999-12.1 15.999-21.232 0-4.637-3.763-8.401-8.4-8.401z"></path>
+      </svg>
+    </div>
+    <div class="bubble"><svg class="heart" viewBox="0 0 32 32">
+        <title>heart22</title>
+        <path d="M23.6 2c-3.363 0-6.258 2.736-7.599 5.594-1.342-2.858-4.237-5.594-7.601-5.594-4.637 0-8.4 3.764-8.4 8.401 0 9.433 9.516 11.906 16.001 21.232 6.13-9.268 15.999-12.1 15.999-21.232 0-4.637-3.763-8.401-8.4-8.401z"></path>
+      </svg>
+    </div>
+    <div class="bubble"><svg class="heart" viewBox="0 0 32 32">
+        <title>heart22</title>
+        <path d="M23.6 2c-3.363 0-6.258 2.736-7.599 5.594-1.342-2.858-4.237-5.594-7.601-5.594-4.637 0-8.4 3.764-8.4 8.401 0 9.433 9.516 11.906 16.001 21.232 6.13-9.268 15.999-12.1 15.999-21.232 0-4.637-3.763-8.401-8.4-8.401z"></path>
+      </svg>
+    </div>
+    <div class="bubble"><svg class="heart" viewBox="0 0 32 32">
+        <title>heart22</title>
+        <path d="M23.6 2c-3.363 0-6.258 2.736-7.599 5.594-1.342-2.858-4.237-5.594-7.601-5.594-4.637 0-8.4 3.764-8.4 8.401 0 9.433 9.516 11.906 16.001 21.232 6.13-9.268 15.999-12.1 15.999-21.232 0-4.637-3.763-8.401-8.4-8.401z"></path>
+      </svg>
+</div></div>
+  <div class="bubbles hidden"></div>
+  <div class="pasto hidden"></div>
+  </div>
+
+
+  <script>
+   const card = document.getElementById("btsCard");
+    const openBtn = document.getElementById("openSurprise");
+    const flors = document.querySelector(".flors");
+    const bubbles = document.querySelector(".bubbles");
+    const pasto = document.querySelector(".pasto");
+
+    // Abrir carta al hacer clic
+    card.addEventListener("click", () => {
+      card.classList.add("open");
+    });
+
+    onload = () => {
+  document.body.classList.remove("container");
+};
+
+document.querySelectorAll(".bubble").forEach((bubble, index) => {
+  bubble.style.animationDelay = `${index * 1.5}s`;
+});
+
+    // Mostrar animaciones y ocultar carta al presionar botón
+    openBtn.addEventListener("click", (e) => {
+      e.stopPropagation(); // no cierre la carta
+      // Ocultar la carta
+      card.style.display = "none";
+
+      // Mostrar animaciones
+      flors.classList.remove("hidden");
+      bubbles.classList.remove("hidden");
+      pasto.classList.remove("hidden");
+    });
+  </script>
+</body>
+
+
+</html>
+
+
+
